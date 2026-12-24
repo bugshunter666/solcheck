@@ -1,0 +1,44 @@
+{
+  "instruction": "deposit with the wrong vault address",
+  "program_id": "1thX6LZfHDZZKUs92febYZhYRcXddmzfzF2NvTkPNE",
+  "args": {
+    "amount": 1000
+  },
+  "accounts": [
+    {
+      "name": "authority",
+      "key": "3ARMH9zfVCnU2TKiphU4xcEyWdA45fc1sjKEtYMdf3gr",
+      "is_signer": true,
+      "is_writable": true
+    },
+    {
+      "name": "vault",
+      "key": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+      "is_signer": false,
+      "is_writable": true
+    }
+  ],
+  "constraints": [
+    {
+      "name": "authority",
+      "signer": true,
+      "mut": true
+    },
+    {
+      "name": "vault",
+      "mut": true,
+      "seeds": [
+        {
+          "lit": "vault"
+        },
+        {
+          "account": "authority"
+        },
+        {
+          "bump": true
+        }
+      ],
+      "bump": 255
+    }
+  ]
+}
