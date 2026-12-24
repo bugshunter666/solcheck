@@ -1,0 +1,44 @@
+{
+  "instruction": "deposit",
+  "program_id": "1thX6LZfHDZZKUs92febYZhYRcXddmzfzF2NvTkPNE",
+  "args": {
+    "amount": 1000
+  },
+  "accounts": [
+    {
+      "name": "authority",
+      "key": "3ARMH9zfVCnU2TKiphU4xcEyWdA45fc1sjKEtYMdf3gr",
+      "is_signer": true,
+      "is_writable": true
+    },
+    {
+      "name": "vault",
+      "key": "34LdYsx9iAx3rAvqAfCcRRQjFvRWxxF6DNmsVQdkcvAG",
+      "is_signer": false,
+      "is_writable": true
+    }
+  ],
+  "constraints": [
+    {
+      "name": "authority",
+      "signer": true,
+      "mut": true
+    },
+    {
+      "name": "vault",
+      "mut": true,
+      "seeds": [
+        {
+          "lit": "vault"
+        },
+        {
+          "account": "authority"
+        },
+        {
+          "bump": true
+        }
+      ],
+      "bump": 255
+    }
+  ]
+}
